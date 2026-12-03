@@ -178,6 +178,12 @@ footer strong{color:var(--green)}
      <option value="ssl">SSL Certificate Checker</option>
      <option value="jwt">JWT Decoder</option>
      <option value="hashid">Hash Identifier</option>
+     <option value="ip">IP Validator</option>
+     <option value="port">Port Validator</option>
+     <option value="subnet">Subnet Calculator</option>
+     <option value="domain">Domain Validator</option>
+     <option value="url">URL Analyzer</option>
+     <option value="headers">Security Headers</option>
     </select>
     <label id="inputLabel">Input Text (where required)</label>
     <textarea id="userInput" placeholder="Enter text or JSON..."></textarea>
@@ -239,52 +245,95 @@ async function checkStatus(){
   const r=await fetch("/api/health");
   const d=await r.json();
   if(r.ok && d.status==="Online"){
-   status.textContent="ONLINE";badge.textContent="● SYSTEM ONLINE";
+   status.textContent="ONLINE";
+   badge.textContent="● SYSTEM ONLINE";
    lab.textContent="ONLINE";
   }else{throw new Error("Unavailable")}
  }catch(e){
-  status.textContent="OFFLINE";badge.textContent="● SYSTEM ISSUE";
+  status.textContent="OFFLINE";
+  badge.textContent="● SYSTEM ISSUE";
   lab.textContent="OFFLINE";
  }
 }
+
 function updateInput(){
  const t=document.getElementById("tool").value;
- document.getElementById("userInput").placeholder=
- ["hash","base64","decode","json","jwt","hashid"].includes(t)?"Enter text or JSON...":"No input required for this tool.";
+ const input=document.getElementById("userInput");
+ const placeholders={
+  hash:"Enter text to hash...",
+  base64:"Enter text to encode...",
+  decode:"Enter Base64 to decode...",
+  json:"Paste JSON...",
+  dns:"Enter a domain, e.g. example.com",
+  ssl:"Enter a domain, e.g. example.com",
+  jwt:"Paste a JWT token...",
+  hashid:"Enter a hash...",
+  ip:"Enter an IP, e.g. 8.8.8.8",
+  port:"Enter a port, e.g. 443",
+  subnet:"Enter CIDR, e.g. 192.168.1.0/24",
+  domain:"Enter a domain, e.g. example.com",
+  url:"Enter a URL, e.g. https://example.com"
+ };
+ input.placeholder=placeholders[t] || "No input required for this tool.";
 }
+
 async function runAPI(){
  const tool=document.getElementById("tool").value;
  const input=document.getElementById("userInput").value.trim();
  const output=document.getElementById("output");
+ const param=(key,value)=>"/api/"+key+"?"+new URLSearchParams({[value[0]]:value[1]});
  let url="";
- if(tool==="uuid")url="/api/uuid";
- if(tool==="password")url="/api/password?length=16";
- if(tool==="random")url="/api/random?min=1&max=100";
- if(tool==="hash"||tool==="base64"||tool==="decode"||tool==="json"){
+
+ if(tool==="uuid") url="/api/uuid";
+ else if(tool==="password") url="/api/password?length=16";
+ else if(tool==="random") url="/api/random?min=1&max=100";
+ else if(["hash","base64","decode","json"].includes(tool)){
   if(!input){output.textContent="Please enter input first.";return;}
-  if(tool==="hash")url="/api/hash?text="+encodeURIComponent(input);
-  if(tool==="base64")url="/api/base64?text="+encodeURIComponent(input)+"&action=encode";
-  if(tool==="decode")url="/api/base64?text="+encodeURIComponent(input)+"&action=decode";
-  if(tool==="json")url="/api/json?text="+encodeURIComponent(input);
+  const action=tool==="decode"?"decode":tool==="base64"?"encode":null;
+  const endpoint=tool==="decode"||tool==="base64"?"base64":tool;
+  url="/api/"+endpoint+"?"+new URLSearchParams({
+   text:input,
+   ...(action?{action}: {})
+  });
  }
- if(tool==="dns" || tool==="ssl"){
-  if(!input){output.textContent="Enter a domain name first.";return;}
-  url="/api/"+tool+"?domain="+encodeURIComponent(input);
+ else if(["dns","ssl","domain"].includes(tool)){
+  if(!input){output.textContent="Enter a domain first.";return;}
+  url="/api/"+(tool==="domain"?"domain-validate":tool)+"?"+new URLSearchParams({domain:input});
  }
- if(tool==="jwt"){
+ else if(tool==="jwt"){
   if(!input){output.textContent="Paste a JWT first.";return;}
-  url="/api/jwt?token="+encodeURIComponent(input);
+  url="/api/jwt?"+new URLSearchParams({token:input});
  }
- if(tool==="hashid"){
+ else if(tool==="hashid"){
   if(!input){output.textContent="Enter a hash first.";return;}
-  url="/api/hash-identify?hash="+encodeURIComponent(input);
+  url="/api/hash-identify?"+new URLSearchParams({hash:input});
  }
+ else if(tool==="ip"){
+  if(!input){output.textContent="Enter an IP address.";return;}
+  url="/api/ip-validate?"+new URLSearchParams({ip:input});
+ }
+ else if(tool==="port"){
+  if(!input){output.textContent="Enter a port number.";return;}
+  url="/api/port-validate?"+new URLSearchParams({port:input});
+ }
+ else if(tool==="subnet"){
+  if(!input){output.textContent="Enter a network CIDR.";return;}
+  url="/api/subnet?"+new URLSearchParams({network:input});
+ }
+ else if(tool==="url"){
+  if(!input){output.textContent="Enter a URL.";return;}
+  url="/api/url-parse?"+new URLSearchParams({url:input});
+ }
+ else if(tool==="headers") url="/api/security-headers";
+
  output.textContent="Executing request...";
  try{
   const r=await fetch(url);
   const d=await r.json();
   output.textContent=JSON.stringify(d,null,2);
- }catch(e){output.textContent="Request failed. Check server status."}
+ }catch(e){
+  output.textContent="Request failed. Check server status.";
+ }
 }
 checkStatus();
 </script>

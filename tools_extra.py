@@ -114,20 +114,76 @@ def hash_identify():
 
 @extra.route("/api/security-headers")
 def security_headers():
-    headers = {
-        "Content-Security-Policy": "Missing",
-        "Strict-Transport-Security": "Missing",
-        "X-Content-Type-Options": "Missing",
-        "X-Frame-Options": "Missing",
-        "Referrer-Policy": "Missing",
-        "Permissions-Policy": "Missing"
-    }
-    return jsonify(
-        success=True,
-        message="Provide a response's headers for local analysis.",
-        headers=headers,
-        note="This endpoint does not fetch external websites."
-    )
+    import urllib.request
+    import urllib.error
+
+    value = get_input("url")
+    try:
+        parsed = urlparse(value)
+        if parsed.scheme != "https" or not parsed.hostname:
+            raise ValueError()
+
+        domain = parsed.hostname
+        if not valid_domain(domain):
+            raise ValueError()
+
+        addresses = socket.getaddrinfo(domain, 443, type=socket.SOCK_STREAM)
+        for item in addresses:
+            ip = ipaddress.ip_address(item[4][0])
+            if not ip.is_global:
+                return jsonify(success=False, error="Private or non-public IP blocked"), 400
+
+        class NoRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, req, fp, code, msg, headers, newurl):
+                return None
+
+        opener = urllib.request.build_opener(
+            NoRedirect,
+            urllib.request.HTTPSHandler(context=ssl.create_default_context())
+        )
+        req = urllib.request.Request(
+            value,
+            headers={"User-Agent": "GENIUS-Security-Header-Checker"},
+            method="GET"
+        )
+
+        try:
+            response = opener.open(req, timeout=7)
+        except urllib.error.HTTPError as exc:
+            if 300 <= exc.code < 400:
+                return jsonify(success=False, error="Redirect blocked for safety"), 400
+            response = exc
+
+        with response:
+            received = response.headers
+            names = [
+                "Content-Security-Policy",
+                "Strict-Transport-Security",
+                "X-Content-Type-Options",
+                "X-Frame-Options",
+                "Referrer-Policy",
+                "Permissions-Policy"
+            ]
+            results = {
+                name: received.get(name, "Missing")
+                for name in names
+            }
+            present = sum(v != "Missing" for v in results.values())
+
+            return jsonify(
+                success=True,
+                url=value,
+                status_code=response.status,
+                headers=results,
+                present=present,
+                missing=len(names) - present,
+                note="Header presence check only; values need manual security review."
+            )
+
+    except ValueError:
+        return jsonify(success=False, error="Enter a valid public HTTPS URL"), 400
+    except Exception:
+        return jsonify(success=False, error="Website connection or security check failed"), 400
 
 
 @extra.route("/api/url-parse")
