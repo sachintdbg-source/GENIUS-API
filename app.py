@@ -234,6 +234,16 @@ def not_found(error):
     }), 404
 
 
+
+
+@app.route("/sitemap.xml")
+def sitemap():
+    xml = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://genius-api-ml76.onrender.com/</loc></url>
+</urlset>"""
+    return app.response_class(xml, mimetype="application/xml")
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=False)
 
