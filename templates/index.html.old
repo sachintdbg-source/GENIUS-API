@@ -1,0 +1,693 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="google-site-verification" content="cgJqU3lCFe5Uv68ShdPQ30CoW0JPWWf-8OHqOD2qQq0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GENIUS API | Cyber Security Lab</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --bg:#030907;
+ --panel:#07130e;
+ --green:#20ff72;
+ --cyan:#00e5c3;
+ --border:#155b36;
+ --muted:#9bb6a5;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+ background:var(--bg);
+ color:#f0fff5;
+ font-family:Arial,sans-serif;
+ background-image:
+ linear-gradient(#16ff7208 1px,transparent 1px),
+ linear-gradient(90deg,#16ff7208 1px,transparent 1px);
+ background-size:30px 30px;
+}
+
+header{
+ position:sticky;
+ top:0;
+ z-index:20;
+ background:#030907f5;
+ border-bottom:1px solid var(--border);
+ padding:16px 5%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+}
+
+.logo{
+ color:var(--green);
+ font-size:24px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+
+.logo small{
+ display:block;
+ color:#9bb6a5;
+ font-size:10px;
+ letter-spacing:4px;
+ margin-top:4px;
+}
+
+nav{
+ display:flex;
+ gap:22px;
+}
+
+nav a{
+ color:#d5e8dc;
+ text-decoration:none;
+ font-size:13px;
+}
+
+nav a:hover{color:var(--green)}
+
+.online{
+ border:1px solid var(--border);
+ border-radius:20px;
+ padding:9px 14px;
+ color:var(--green);
+ font-size:12px;
+ white-space:nowrap;
+}
+
+.hero{
+ min-height:360px;
+ padding:65px 5%;
+ display:grid;
+ grid-template-columns:1fr 1.5fr 1fr;
+ align-items:center;
+ gap:25px;
+ border-bottom:1px solid var(--border);
+ background:
+ radial-gradient(ellipse at 15% 50%,#00a64b24,transparent 45%),
+ radial-gradient(ellipse at 85% 40%,#00d9a51c,transparent 40%),
+ #030907;
+}
+
+.hero-art{
+ height:240px;
+ border:1px solid #12683b;
+ border-radius:12px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ background:linear-gradient(145deg,#0b2518,#020806);
+ box-shadow:0 0 35px #00ff4420;
+}
+
+.shield{
+ width:110px;
+ height:130px;
+ border:4px solid var(--green);
+ clip-path:polygon(50% 0,95% 17%,88% 72%,50% 100%,12% 72%,5% 17%);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:65px;
+ font-weight:bold;
+ color:var(--green);
+ text-shadow:0 0 20px var(--green);
+ filter:drop-shadow(0 0 15px #20ff72);
+}
+
+.hero-art p{
+ color:var(--green);
+ font-size:12px;
+ letter-spacing:3px;
+ margin-top:15px;
+}
+
+.hero-content{text-align:center}
+
+.eyebrow{
+ color:var(--green);
+ font-weight:bold;
+ letter-spacing:3px;
+ font-size:14px;
+ margin-bottom:12px;
+}
+
+h1{
+ font-size:clamp(38px,5vw,65px);
+ line-height:1.05;
+ margin-bottom:17px;
+}
+
+h1 span{color:var(--green)}
+
+.hero-content>p{
+ color:#c4d8cb;
+ font-size:17px;
+ line-height:1.7;
+}
+
+.actions{margin-top:25px}
+
+.btn{
+ border:0;
+ border-radius:6px;
+ background:var(--green);
+ color:#031008;
+ padding:13px 21px;
+ font-weight:bold;
+ text-decoration:none;
+ display:inline-block;
+ cursor:pointer;
+ margin:5px;
+}
+
+.btn:hover{
+ box-shadow:0 0 22px #20ff7280;
+}
+
+.btn-outline{
+ background:transparent;
+ border:1px solid var(--green);
+ color:var(--green);
+}
+
+.status-panel{
+ background:#06130d;
+ border:1px solid var(--green);
+ border-radius:10px;
+ padding:20px;
+ box-shadow:0 0 25px #20ff7215;
+}
+
+.status-panel h3{
+ color:var(--green);
+ margin-bottom:18px;
+ font-size:16px;
+}
+
+.status-line{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ margin:15px 0;
+ font-size:13px;
+ color:#d6e8dc;
+}
+
+.status-value{color:var(--green)}
+
+.developer{
+ border-top:1px solid var(--border);
+ padding-top:15px;
+ margin-top:15px;
+ font-size:13px;
+}
+
+.developer strong{color:var(--green)}
+
+.container{
+ width:92%;
+ max-width:1450px;
+ margin:auto;
+}
+
+.section{padding:42px 0}
+
+.section-heading{
+ text-align:center;
+ margin-bottom:25px;
+}
+
+.section-heading h2{
+ color:var(--green);
+ font-size:29px;
+ letter-spacing:2px;
+}
+
+.section-heading p{
+ color:var(--muted);
+ margin-top:9px;
+ font-size:14px;
+}
+
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
+ gap:15px;
+}
+
+.card{
+ background:linear-gradient(145deg,#0a1a11,#040b07);
+ border:1px solid var(--border);
+ border-radius:9px;
+ padding:22px 16px;
+ text-align:center;
+ transition:.25s;
+}
+
+.card:hover{
+ transform:translateY(-4px);
+ border-color:var(--green);
+ box-shadow:0 0 20px #20ff7220;
+}
+
+.card-icon{
+ font-size:34px;
+ color:var(--green);
+ margin-bottom:13px;
+}
+
+.card h3{
+ font-size:15px;
+ margin-bottom:10px;
+}
+
+.card p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.6;
+}
+
+.path{
+ display:inline-block;
+ color:var(--green);
+ border:1px solid var(--border);
+ border-radius:20px;
+ padding:6px 13px;
+ margin-top:14px;
+ font-family:monospace;
+ font-size:11px;
+}
+
+.dashboard{
+ display:grid;
+ grid-template-columns:1.7fr 1fr;
+ gap:18px;
+}
+
+.panel{
+ background:#06110b;
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:22px;
+}
+
+.panel h2{
+ color:var(--green);
+ font-size:21px;
+ margin-bottom:8px;
+}
+
+.panel>p{
+ color:var(--muted);
+ font-size:13px;
+ margin-bottom:20px;
+}
+
+label{
+ display:block;
+ color:#d5e8dc;
+ font-size:13px;
+ margin:12px 0 7px;
+}
+
+input,select,textarea{
+ width:100%;
+ background:#020805;
+ border:1px solid #1b5031;
+ color:white;
+ border-radius:6px;
+ padding:13px;
+ font-size:14px;
+ outline:none;
+}
+
+input:focus,select:focus,textarea:focus{
+ border-color:var(--green);
+}
+
+textarea{
+ resize:vertical;
+ min-height:75px;
+}
+
+.result{
+ background:#020805;
+ border:1px solid #155b36;
+ color:var(--green);
+ padding:15px;
+ border-radius:6px;
+ min-height:75px;
+ margin-top:15px;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ font-family:monospace;
+ font-size:12px;
+}
+
+.about-icon{
+ font-size:60px;
+ color:var(--green);
+ text-align:center;
+ margin:15px;
+}
+
+.about-text{
+ color:var(--muted);
+ line-height:1.8;
+ font-size:14px;
+}
+
+.about-credit{
+ color:var(--green);
+ font-weight:bold;
+ margin-top:15px;
+}
+
+.doc-row{
+ border-bottom:1px solid var(--border);
+ padding:14px 0;
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ font-size:13px;
+}
+
+.doc-row span:last-child{
+ color:var(--green);
+ font-family:monospace;
+}
+
+footer{
+ border-top:1px solid var(--border);
+ padding:30px 5%;
+ text-align:center;
+ color:var(--muted);
+ line-height:2;
+ font-size:13px;
+}
+
+footer strong{color:var(--green)}
+
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr 1.5fr}
+ .status-panel{grid-column:1/-1}
+ .dashboard{grid-template-columns:1fr}
+}
+
+@media(max-width:600px){
+ header{flex-wrap:wrap}
+ nav{order:3;width:100%;justify-content:center;gap:17px}
+ .hero{grid-template-columns:1fr;padding:40px 5%}
+ .hero-art{height:160px}
+ .shield{width:75px;height:90px;font-size:45px}
+ .status-panel{grid-column:auto}
+ .section-heading h2{font-size:23px}
+ .cards{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">
+  🛡 GENIUS API
+  <small>CYBER SECURITY LAB</small>
+ </div>
+
+ <nav>
+  <a href="#">Home</a>
+  <a href="#apis">APIs</a>
+  <a href="#docs">Docs</a>
+  <a href="#tester">Tools</a>
+  <a href="#about">About</a>
+ </nav>
+
+ <div class="online" id="systemStatus">● CHECKING...</div>
+</header>
+
+<section class="hero">
+
+ <div class="hero-art">
+  <div class="shield">G</div>
+  <p>GENIUS CYBER LAB</p>
+ </div>
+
+ <div class="hero-content">
+  <div class="eyebrow">WELCOME TO THE LAB</div>
+  <h1>GENIUS <span>API</span></h1>
+  <p>
+   Powerful Developer Tools.<br>
+   Secure API Platform.<br>
+   Build • Test • Innovate
+  </p>
+
+  <div class="actions">
+   <a href="#apis" class="btn">🚀 Explore APIs</a>
+   <a href="#tester" class="btn btn-outline">› Live Tester</a>
+  </div>
+ </div>
+
+ <div class="status-panel">
+  <h3>◈ SYSTEM STATUS</h3>
+  <div class="status-line">
+   <span>API Server</span>
+   <span class="status-value" id="apiStatus">Checking...</span>
+  </div>
+  <div class="status-line">
+   <span>QR Engine</span>
+   <span class="status-value">Ready*</span>
+  </div>
+  <div class="status-line">
+   <span>API Tools</span>
+   <span class="status-value">Available</span>
+  </div>
+  <div class="status-line">
+   <span>Platform</span>
+   <span class="status-value">GENIUS API</span>
+  </div>
+  <div class="developer">
+   Developer: <strong>GENIUS SAKET</strong>
+  </div>
+ </div>
+
+</section>
+
+<section class="section container" id="apis">
+ <div class="section-heading">
+  <h2>◈ API TOOLKIT</h2>
+  <p>A complete collection of useful developer APIs</p>
+ </div>
+
+ <div class="cards">
+
+  <div class="card">
+   <div class="card-icon">◉</div>
+   <h3>UUID Generator</h3>
+   <p>Generate unique identifiers for applications.</p>
+   <span class="path">GET /api/uuid</span>
+  </div>
+
+  <div class="card">
+   <div class="card-icon">🔐</div>
+   <h3>Password Tool</h3>
+   <p>Create random passwords for your projects.</p>
+   <span class="path">GET /api/password</span>
+  </div>
+
+  <div class="card">
+   <div class="card-icon">#</div>
+   <h3>SHA256 Hash</h3>
+   <p>Generate SHA256 hashes from text.</p>
+   <span class="path">GET /api/hash</span>
+  </div>
+
+  <div class="card">
+   <div class="card-icon">▦</div>
+   <h3>QR Generator</h3>
+   <p>Generate QR code images from text or URLs.</p>
+   <span class="path">GET /api/qr</span>
+  </div>
+
+  <div class="card">
+   <div class="card-icon">⚄</div>
+   <h3>Random Number</h3>
+   <p>Generate random numbers in a range.</p>
+   <span class="path">GET /api/random</span>
+  </div>
+
+  <div class="card">
+   <div class="card-icon">&lt;/&gt;</div>
+   <h3>JSON Validator</h3>
+   <p>Validate and format JSON data.</p>
+   <span class="path">GET /api/json</span>
+  </div>
+
+  <div class="card">
+   <div class="card-icon">⇄</div>
+   <h3>Base64 Tool</h3>
+   <p>Encode and decode Base64 data.</p>
+   <span class="path">GET /api/base64</span>
+  </div>
+
+ </div>
+</section>
+
+<section class="section container" id="tester">
+ <div class="dashboard">
+
+  <div class="panel">
+   <h2>› LIVE API TESTER</h2>
+   <p>Execute API requests directly from your browser.</p>
+
+   <label>Select API Tool</label>
+   <select id="tool">
+    <option value="uuid">UUID Generator</option>
+    <option value="password">Password Generator</option>
+    <option value="random">Random Number</option>
+    <option value="hash">SHA256 Hash</option>
+    <option value="base64">Base64 Encode</option>
+    <option value="json">JSON Validator</option>
+   </select>
+
+   <label>Enter Text / JSON (where required)</label>
+   <textarea id="userInput" placeholder="Enter your text here..."></textarea>
+
+   <button class="btn" onclick="runAPI()">▶ RUN API</button>
+
+   <div class="result" id="output">Waiting for API request...</div>
+  </div>
+
+  <div class="panel" id="about">
+   <h2>◈ ABOUT GENIUS API</h2>
+   <div class="about-icon">🛡</div>
+   <p class="about-text">
+    GENIUS API is a developer-focused platform
+    offering useful APIs and digital development tools.
+    <br><br>
+    Explore, test and integrate tools into your projects.
+   </p>
+   <div class="about-credit">
+    Developed with ❤️ by<br>
+    GENIUS SAKET
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<section class="section container" id="docs">
+ <div class="section-heading">
+  <h2>◈ API DOCUMENTATION</h2>
+  <p>Quick reference for available endpoints</p>
+ </div>
+
+ <div class="panel">
+  <div class="doc-row"><span>Health Check</span><span>/api/health</span></div>
+  <div class="doc-row"><span>UUID Generator</span><span>/api/uuid</span></div>
+  <div class="doc-row"><span>Password Generator</span><span>/api/password</span></div>
+  <div class="doc-row"><span>SHA256 Hash</span><span>/api/hash</span></div>
+  <div class="doc-row"><span>Base64</span><span>/api/base64</span></div>
+  <div class="doc-row"><span>Random Number</span><span>/api/random</span></div>
+  <div class="doc-row"><span>JSON Validator</span><span>/api/json</span></div>
+  <div class="doc-row"><span>QR Generator</span><span>/api/qr</span></div>
+ </div>
+</section>
+
+<footer>
+ <h2 style="color:var(--green)">GENIUS API</h2>
+ Developed with ❤️ by <strong>GENIUS SAKET</strong><br>
+ Think Secure • Code Smart • Stay Genius<br>
+ © 2026 GENIUS API. All Rights Reserved.
+</footer>
+
+<script>
+async function checkStatus(){
+ const status=document.getElementById("apiStatus");
+ const badge=document.getElementById("systemStatus");
+
+ try{
+  const response=await fetch("/api/health");
+  const data=await response.json();
+
+  if(response.ok && data.status==="Online"){
+   status.textContent="● Online";
+   badge.textContent="● SYSTEM ONLINE";
+  }else{
+   status.textContent="Unavailable";
+   badge.textContent="● SYSTEM ISSUE";
+  }
+ }catch(error){
+  status.textContent="Offline";
+  badge.textContent="● OFFLINE";
+ }
+}
+
+async function runAPI(){
+ const tool=document.getElementById("tool").value;
+ const input=document.getElementById("userInput").value.trim();
+ const output=document.getElementById("output");
+
+ output.textContent="Executing request...";
+
+ let url="";
+
+ if(tool==="uuid"){
+  url="/api/uuid";
+ }
+
+ if(tool==="password"){
+  url="/api/password?length=16";
+ }
+
+ if(tool==="random"){
+  url="/api/random?min=1&max=100";
+ }
+
+ if(tool==="hash"){
+  if(!input){
+   output.textContent="Please enter text first.";
+   return;
+  }
+  url="/api/hash?text="+encodeURIComponent(input);
+ }
+
+ if(tool==="base64"){
+  if(!input){
+   output.textContent="Please enter text first.";
+   return;
+  }
+  url="/api/base64?text="+encodeURIComponent(input)+"&action=encode";
+ }
+
+ if(tool==="json"){
+  if(!input){
+   output.textContent="Please enter JSON text first.";
+   return;
+  }
+  url="/api/json?text="+encodeURIComponent(input);
+ }
+
+ try{
+  const response=await fetch(url);
+  const data=await response.json();
+  output.textContent=JSON.stringify(data,null,2);
+ }catch(error){
+  output.textContent="Request failed. Check your API server.";
+ }
+}
+
+checkStatus();
+</script>
+
+</body>
+</html>
+

@@ -244,6 +244,10 @@ def sitemap():
 </urlset>"""
     return app.response_class(xml, mimetype="application/xml")
 
+
+from tools_extra import extra
+app.register_blueprint(extra)
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=False)
 
